@@ -1,0 +1,28 @@
+services:
+  solace:
+    image: solace/solace-pubsub-standard:lts
+    container_name: solace
+    hostname: solace
+    networks:
+      - solace-network
+    ports:
+      - "8080:8080"   # Admin Console
+      - "55555:55555" # SMF
+      - "8008:8008"   # REST Messaging
+      - "1883:1883"   # MQTT
+      - "5672:5672"   # AMQP
+    environment:
+      SYSTEM_PASSWORD: solacepassword
+      username_admin_globalaccesslevel: admin
+      username_admin_password: admin
+    volumes:
+      - solace-storage:/var/lib/solace
+    shm_size: 1g
+    restart: unless-stopped
+
+networks:
+  solace-network:
+    driver: bridge
+
+volumes:
+  solace-storage:
